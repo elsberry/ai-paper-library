@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/ai-paper-library/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=ai-paper-library/livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Attention Is All You Need | AI Research Library</title>
+<meta name="keywords" content="transformers, attention, foundational">
+<meta name="description" content="## One-Sentence Summary
+Introduced the Transformer architecture that replaced RNNs and became the foundation for GPT, BERT, and all modern LLMs.
+## Why Read This
+- You need to understand how LLMs actually work under the hood
+- You&rsquo;re evaluating model architectures for production
+- Everyone references this paper - it&rsquo;s the foundational work for modern AI
+## Key Takeaways
+1. **Self-attention mechanism** eliminates the need for recurrent connections
+2. **Parallel processing** enables massive speed improvements over sequential RNN processing">
+<meta name="author" content="Dave Elsberry">
+<link rel="canonical" href="http://localhost:1313/ai-paper-library/papers/attention-is-all-you-need/">
+<link crossorigin="anonymous" href="/ai-paper-library/assets/css/stylesheet.a29c24210eb31d9ce56f669c66a35c9c51b17376b7764e336a49af7dec914cf0.css" integrity="sha256-opwkIQ6zHZzlb2acZqNcnFGxc3a3dk4zakmvfeyRTPA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/ai-paper-library/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/ai-paper-library/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/ai-paper-library/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/ai-paper-library/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/ai-paper-library/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/ai-paper-library/papers/attention-is-all-you-need/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/ai-paper-library/" accesskey="h" title="AI Research Library (Alt + H)">AI Research Library</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/ai-paper-library/papers/" title="Papers">
+                    <span>Papers</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/ai-paper-library/glossary/" title="Glossary">
+                    <span>Glossary</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/ai-paper-library/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="http://localhost:1313/ai-paper-library/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/ai-paper-library/papers/">Papers</a></div>
+    <h1 class="post-title entry-hint-parent">
+      Attention Is All You Need
+    </h1>
+    <div class="post-meta"><span title='2017-06-12 00:00:00 +0000 UTC'>June 12, 2017</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Dave Elsberry</span>
+
+</div>
+  </header> 
+  <div class="post-content"><p>## One-Sentence Summary</p>
+<p>Introduced the Transformer architecture that replaced RNNs and became the foundation for GPT, BERT, and all modern LLMs.</p>
+<p>## Why Read This</p>
+<p>- You need to understand how LLMs actually work under the hood</p>
+<p>- You&rsquo;re evaluating model architectures for production</p>
+<p>- Everyone references this paper - it&rsquo;s the foundational work for modern AI</p>
+<p>## Key Takeaways</p>
+<p>1. **Self-attention mechanism** eliminates the need for recurrent connections</p>
+<p>2. **Parallel processing** enables massive speed improvements over sequential RNN processing</p>
+<p>3. **Positional encoding** solves the sequence order problem without recurrence</p>
+<p>## Enterprise Context</p>
+<p>**Infrastructure Translation:** This is like moving from sequential batch processing to massively parallel computing. Your background in enterprise infrastructure means you already understand why parallelism matters for scale.</p>
+<p>**Scaling Consideration:** The attention mechanism is O(n²) in sequence length - this becomes critical when processing long documents. Think about memory requirements like you would size storage arrays.</p>
+<p>**Production Impact:** Every major LLM (GPT, Claude, Llama) uses this architecture. Understanding it helps you evaluate vendor claims and capacity planning.</p>
+<p>## Implementation Notes</p>
+<p>- Requires GPU clusters for training (parallel attention computation)</p>
+<p>- Inference can run on single GPU for smaller models</p>
+<p>- Memory scales quadratically with context length (important for cost planning)</p>
+<p>## Glossary Terms</p>
+<p>**Self-Attention**: Mechanism that lets each word in a sentence &ldquo;look at&rdquo; every other word to understand context</p>
+<p>**Positional Encoding**: Mathematical way to tell the model where words are in a sequence without using sequential processing</p>
+<p>**Multi-Head Attention**: Running multiple attention mechanisms in parallel to capture different relationships</p>
+<p>## Related Papers</p>
+<p>- BERT (builds on this for understanding tasks)</p>
+<p>- GPT (builds on this for generation tasks)</p>
+<p>- Llama (modern implementation with improvements)</p>
+<p>**Link to paper:** [arXiv:1706.03762](<a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a>)</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/ai-paper-library/tags/transformers/">Transformers</a></li>
+      <li><a href="http://localhost:1313/ai-paper-library/tags/attention/">Attention</a></li>
+      <li><a href="http://localhost:1313/ai-paper-library/tags/foundational/">Foundational</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/ai-paper-library/">AI Research Library</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

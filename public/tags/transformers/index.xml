@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Transformers on AI Research Library</title>
+    <link>http://localhost:1313/ai-paper-library/tags/transformers/</link>
+    <description>Recent content in Transformers on AI Research Library</description>
+    <generator>Hugo -- 0.154.5</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 12 Jun 2017 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/ai-paper-library/tags/transformers/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Attention Is All You Need</title>
+      <link>http://localhost:1313/ai-paper-library/papers/attention-is-all-you-need/</link>
+      <pubDate>Mon, 12 Jun 2017 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/ai-paper-library/papers/attention-is-all-you-need/</guid>
+      <description>&lt;p&gt;## One-Sentence Summary&lt;/p&gt;
+&lt;p&gt;Introduced the Transformer architecture that replaced RNNs and became the foundation for GPT, BERT, and all modern LLMs.&lt;/p&gt;
+&lt;p&gt;## Why Read This&lt;/p&gt;
+&lt;p&gt;- You need to understand how LLMs actually work under the hood&lt;/p&gt;
+&lt;p&gt;- You&amp;rsquo;re evaluating model architectures for production&lt;/p&gt;
+&lt;p&gt;- Everyone references this paper - it&amp;rsquo;s the foundational work for modern AI&lt;/p&gt;
+&lt;p&gt;## Key Takeaways&lt;/p&gt;
+&lt;p&gt;1. **Self-attention mechanism** eliminates the need for recurrent connections&lt;/p&gt;
+&lt;p&gt;2. **Parallel processing** enables massive speed improvements over sequential RNN processing&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

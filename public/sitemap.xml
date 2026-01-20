@@ -2,13 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/ai-paper-library/categories/papers/</loc>
-    <lastmod>2017-06-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/ai-paper-library/tags/transformers-attention-foundational/</loc>
-    <lastmod>2017-06-12T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/ai-paper-library/</loc>
+    <lastmod>2017-06-12T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/ai-paper-library/tags/attention/</loc>
     <lastmod>2017-06-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/ai-paper-library/papers/attention-is-all-you-need/</loc>
@@ -17,10 +14,19 @@
     <loc>http://localhost:1313/ai-paper-library/categories/</loc>
     <lastmod>2017-06-12T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>http://localhost:1313/ai-paper-library/tags/foundational/</loc>
+    <lastmod>2017-06-12T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/ai-paper-library/categories/papers/</loc>
+    <lastmod>2017-06-12T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/ai-paper-library/papers/</loc>
     <lastmod>2017-06-12T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/ai-paper-library/tags/</loc>
+    <lastmod>2017-06-12T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/ai-paper-library/tags/transformers/</loc>
     <lastmod>2017-06-12T00:00:00+00:00</lastmod>
   </url>
 </urlset>
