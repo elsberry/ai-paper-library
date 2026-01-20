@@ -1,19 +1,16 @@
 ---
 
 title: "Attention Is All You Need"
-
 date: 2017-06-12
-
 draft: false
-
-tags: \["transformers", "attention", "foundational"]
-
-categories: \["papers"]
-
+tags:
+  - transformers
+  - attention
+  - foundational
+categories:
+  - papers
 organization: "Google"
-
 complexity: "Advanced"
-
 arxiv: "1706.03762"
 
 ---
