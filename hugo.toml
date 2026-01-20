@@ -1,3 +1,39 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://elsberry.github.io/ai-paper-library/'
 languageCode = 'en-us'
-title = 'My New Hugo Site'
+title = 'AI Research Library'
+theme = 'PaperMod'
+
+[params]
+  description = "Curated AI research papers with enterprise infrastructure perspective"
+  author = "Dave Elsberry"
+  
+  # Enable search
+  fuseOpts.keys = ["title", "summary", "content"]
+  
+  # Show reading time
+  ShowReadingTime = true
+  
+  # Show breadcrumbs
+  ShowBreadCrumbs = true
+  
+  # Show code copy button
+  ShowCodeCopyButtons = true
+
+[menu]
+  [[menu.main]]
+    name = "Papers"
+    url = "/papers/"
+    weight = 10
+  
+  [[menu.main]]
+    name = "Glossary"
+    url = "/glossary/"
+    weight = 20
+  
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 30
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
